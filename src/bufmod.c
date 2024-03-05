@@ -90,7 +90,7 @@ static	void	blkio();
 static	void	bufioerr();
 static	void	buflock();
 static	void	sharebuf();
-
+static	void	writeheader();
 
 
 /********************************************************/
@@ -181,8 +181,7 @@ void BFinit(fl,fg)
    if (!share) BFsync();
    else {
       if (new) {
-	 lseek(tempid,(long)0,0);
-	 write(tempid,BI,BFFRSTTEXT*BFBLKSZ);
+	 writeheader();
        };
       buflock(FALSE,BF_USECT);
     };
@@ -479,8 +478,8 @@ void BFsync()
    for (i = 0; i < NMCURBF; ++i)
       if (BD[i].bufid != NOBUF) savebuf(BD[i].bufid);
 
-   lseek(tempid,(long)0,0);
-   write(tempid,BI,BFFRSTTEXT*BFBLKSZ);
+   writeheader();
+
    bfchng = FALSE;
 }
 
@@ -981,6 +980,28 @@ sharebuf(buf)
 	 if (buf < BFACTNUM) bi->curtxt = VOID;
        };
     };
+}
+
+
+
+/****************************************************************************************/
+/*											*/
+/*	writeheader -- output header for buffer file					*/
+/*											*/
+/****************************************************************************************/
+
+static void
+writeheader()
+{
+   register INT i;
+   unsigned char buf[BFBLKSZ];
+
+   for (i = 0; i < BFBLKSZ; ++i) buf[i] = 0;
+
+   lseek(tempid,(long)0,0);
+// write(tempid,BI,BFFRSTTEXT*BFBLKSZ);
+   write(tempid,BI,sizeof(BI));
+   write(tempid,buf,BFFRSTTEXT*BFBLKSZ - sizeof(BI));
 }
 
 

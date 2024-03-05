@@ -1428,7 +1428,7 @@ getcdef(ptp,trms)
 	 break;
       case '&':
 	 ch = SECCMD;
-	 break; 												P
+	 break; 												
       case '%':
 	 ch = SECCMD;
 	 break; 			    /* ddj */
