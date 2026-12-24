@@ -424,7 +424,7 @@ savetemp()
 
    for (i = 0; i < TIBUFS; ++i) /* save buffers 	*/
       if (ichng[i])
-       { blkio(iblock[i],ibuff[i],write);
+       { blkio(iblock[i],ibuff[i],(INT (*)()) write);
 	 ichng[i] = 0;
        };
 

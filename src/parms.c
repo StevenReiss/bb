@@ -1564,7 +1564,7 @@ PRmesg(pm)
        };
     }
    else if (pm < 0) {
-      if (initmesg != mesgfg) PRmesg((initmesg ? "n" : "y"));
+      if (initmesg != mesgfg) PRmesg((initmesg ? (INT) "n" : (INT) "y"));
     }
 
    return TRUE;
